@@ -28,8 +28,14 @@ export function WorkspaceControls({
       <button title="Zoom in" onClick={() => onZoom(clamp(zoom + 0.1))}>
         <Plus size={14} aria-hidden="true" />
       </button>
-      <button onClick={() => onZoom(1)}><RotateCcw size={13} aria-hidden="true" />100%</button>
-      <button onClick={onFit}><Maximize2 size={13} aria-hidden="true" />Fit Page</button>
+      <button onClick={() => onZoom(1)}>
+        <RotateCcw size={13} aria-hidden="true" />
+        100%
+      </button>
+      <button onClick={onFit}>
+        <Maximize2 size={13} aria-hidden="true" />
+        Fit Page
+      </button>
       <output>{Math.round(zoom * 100)}%</output>
     </div>
   );

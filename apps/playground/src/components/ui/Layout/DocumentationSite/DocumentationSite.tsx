@@ -120,7 +120,14 @@ export function DocumentationSite({
   );
   return (
     <div className={`mf-docs${dark ? " mf-docs-dark" : ""}`}>
-      <a className="mf-skip" href="#main" onClick={(event) => { event.preventDefault(); article.current?.focus(); }}>
+      <a
+        className="mf-skip"
+        href="#main"
+        onClick={(event) => {
+          event.preventDefault();
+          article.current?.focus();
+        }}
+      >
         Skip to content
       </a>
       <header className="mf-header">

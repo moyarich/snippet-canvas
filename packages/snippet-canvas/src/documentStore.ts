@@ -28,12 +28,60 @@ export const DEFAULT_COLORS = [
 ];
 
 export const DEFAULT_THEMES: ThemeDefinition[] = [
-  { value: "midnight", label: "Midnight", palette: { columnBackground: "#0b1020", foreground: "#e5e7eb", accent: "#8b5cf6" } },
-  { value: "github-dark", label: "GitHub Dark", palette: { columnBackground: "#0d1117", foreground: "#c9d1d9", accent: "#58a6ff" } },
-  { value: "dracula", label: "Dracula", palette: { columnBackground: "#282a36", foreground: "#f8f8f2", accent: "#bd93f9" } },
-  { value: "nord", label: "Nord", palette: { columnBackground: "#2e3440", foreground: "#eceff4", accent: "#88c0d0" } },
-  { value: "one-dark", label: "One Dark", palette: { columnBackground: "#282c34", foreground: "#abb2bf", accent: "#61afef" } },
-  { value: "solarized-light", label: "Solarized Light", palette: { columnBackground: "#fdf6e3", foreground: "#586e75", accent: "#268bd2" } },
+  {
+    value: "midnight",
+    label: "Midnight",
+    palette: {
+      columnBackground: "#0b1020",
+      foreground: "#e5e7eb",
+      accent: "#8b5cf6",
+    },
+  },
+  {
+    value: "github-dark",
+    label: "GitHub Dark",
+    palette: {
+      columnBackground: "#0d1117",
+      foreground: "#c9d1d9",
+      accent: "#58a6ff",
+    },
+  },
+  {
+    value: "dracula",
+    label: "Dracula",
+    palette: {
+      columnBackground: "#282a36",
+      foreground: "#f8f8f2",
+      accent: "#bd93f9",
+    },
+  },
+  {
+    value: "nord",
+    label: "Nord",
+    palette: {
+      columnBackground: "#2e3440",
+      foreground: "#eceff4",
+      accent: "#88c0d0",
+    },
+  },
+  {
+    value: "one-dark",
+    label: "One Dark",
+    palette: {
+      columnBackground: "#282c34",
+      foreground: "#abb2bf",
+      accent: "#61afef",
+    },
+  },
+  {
+    value: "solarized-light",
+    label: "Solarized Light",
+    palette: {
+      columnBackground: "#fdf6e3",
+      foreground: "#586e75",
+      accent: "#268bd2",
+    },
+  },
 ];
 
 const THEME_PALETTES: Record<
@@ -136,7 +184,9 @@ function configuredSettings(): ComposerSettings {
   const defaults = DEFAULT_DOCUMENT.settings;
   const syntaxTheme = get("column.syntaxTheme", defaults.column.syntaxTheme);
   const configuredThemes = get<ThemeDefinition[]>("themes", DEFAULT_THEMES);
-  const themePalette = configuredThemes.find(({ value }) => value === syntaxTheme)?.palette ?? THEME_PALETTES[syntaxTheme];
+  const themePalette =
+    configuredThemes.find(({ value }) => value === syntaxTheme)?.palette ??
+    THEME_PALETTES[syntaxTheme];
   return {
     ...defaults,
     layout: get("mode", defaults.layout),
@@ -245,9 +295,15 @@ export class DocumentStore implements vscode.Disposable {
     const configuration = vscode.workspace.getConfiguration("snippetCanvas");
     return {
       settings: configuredSettings(),
-      defaultColors: configuration.get<string[]>("defaultColors", DEFAULT_COLORS),
+      defaultColors: configuration.get<string[]>(
+        "defaultColors",
+        DEFAULT_COLORS,
+      ),
       themes: configuration.get<ThemeDefinition[]>("themes", DEFAULT_THEMES),
-      scaleFontOnResize: configuration.get<boolean>("column.scaleFontOnResize", true),
+      scaleFontOnResize: configuration.get<boolean>(
+        "column.scaleFontOnResize",
+        true,
+      ),
     };
   }
 

@@ -9,11 +9,12 @@ import type {
 const withoutSnippetSettings = (
   settings: Record<string, ColumnSettings>,
   snippetId: string,
-) => Object.fromEntries(
-  Object.entries(settings).filter(
-    ([id]) => id !== snippetId && !id.startsWith(`${snippetId}:page:`),
-  ),
-);
+) =>
+  Object.fromEntries(
+    Object.entries(settings).filter(
+      ([id]) => id !== snippetId && !id.startsWith(`${snippetId}:page:`),
+    ),
+  );
 export function useComposer() {
   const { post, subscribe } = useVSCode(),
     [state, setState] = useState<SnippetCanvasDocument>(),
@@ -33,11 +34,14 @@ export function useComposer() {
             return {
               ...s,
               snippets: [...s.snippets, m.payload],
-              columnSettings: withoutSnippetSettings(s.columnSettings, m.payload.id),
+              columnSettings: withoutSnippetSettings(
+                s.columnSettings,
+                m.payload.id,
+              ),
             };
           });
         if (m.type === "cleared")
-          setState((s) => s ? ({ ...s, snippets: [], columnSettings: {} }) : s);
+          setState((s) => (s ? { ...s, snippets: [], columnSettings: {} } : s));
         if (m.type === "configurationChanged") setConfiguration(m.payload);
       }),
     [subscribe],
@@ -58,7 +62,10 @@ export function useComposer() {
         const columnSettings = Object.fromEntries(
           Object.entries(s.columnSettings).map(([id, column]) => {
             const next = { ...column };
-            for (const key of Object.keys(p.column ?? {}) as (keyof ColumnSettings)[]) delete next[key];
+            for (const key of Object.keys(
+              p.column ?? {},
+            ) as (keyof ColumnSettings)[])
+              delete next[key];
             return [id, next];
           }),
         );
@@ -74,7 +81,10 @@ export function useComposer() {
               ...p.column,
               shadow: { ...s.settings.column.shadow, ...p.column?.shadow },
               title: { ...s.settings.column.title, ...p.column?.title },
-              decorations: { ...s.settings.column.decorations, ...p.column?.decorations },
+              decorations: {
+                ...s.settings.column.decorations,
+                ...p.column?.decorations,
+              },
             },
           },
         };
@@ -151,17 +161,35 @@ export function useComposer() {
   );
   const updateSnippetLanguage = useCallback(
     (id: string, language: string) =>
-      setState((s) => s ? ({
-        ...s,
-        snippets: s.snippets.map((snippet) =>
-          snippet.id === id ? { ...snippet, language } : snippet,
-        ),
-      }) : s),
+      setState((s) =>
+        s
+          ? {
+              ...s,
+              snippets: s.snippets.map((snippet) =>
+                snippet.id === id ? { ...snippet, language } : snippet,
+              ),
+            }
+          : s,
+      ),
     [],
   );
   const updateSnippetPresentation = useCallback(
-    (id: string, patch: Partial<Pick<import("../types").CodeSnippet, "title" | "emphasizedLines">>) =>
-      setState((s) => s ? ({ ...s, snippets: s.snippets.map((snippet) => snippet.id === id ? { ...snippet, ...patch } : snippet) }) : s),
+    (
+      id: string,
+      patch: Partial<
+        Pick<import("../types").CodeSnippet, "title" | "emphasizedLines">
+      >,
+    ) =>
+      setState((s) =>
+        s
+          ? {
+              ...s,
+              snippets: s.snippets.map((snippet) =>
+                snippet.id === id ? { ...snippet, ...patch } : snippet,
+              ),
+            }
+          : s,
+      ),
     [],
   );
   return {

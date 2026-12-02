@@ -31,9 +31,13 @@ export function ExportControls({
     fitContent: false,
   });
   const isVector = options.format === "svg";
-  const maxRasterScale = Math.max(1, Math.min(4, Math.floor(16384 / Math.max(pageWidth, pageHeight))));
+  const maxRasterScale = Math.max(
+    1,
+    Math.min(4, Math.floor(16384 / Math.max(pageWidth, pageHeight))),
+  );
   useEffect(() => {
-    if (options.scale > maxRasterScale) setOptions((current) => ({ ...current, scale: maxRasterScale }));
+    if (options.scale > maxRasterScale)
+      setOptions((current) => ({ ...current, scale: maxRasterScale }));
   }, [maxRasterScale, options.scale]);
   const outputSummary = isVector
     ? `Vector · ${pageWidth} × ${pageHeight} px page`
@@ -96,10 +100,20 @@ export function ExportControls({
               })
             }
           >
-            {[1, 2, 3, 4].map((scale) => <option key={scale} value={scale} disabled={scale > maxRasterScale}>{scale}×</option>)}
+            {[1, 2, 3, 4].map((scale) => (
+              <option
+                key={scale}
+                value={scale}
+                disabled={scale > maxRasterScale}
+              >
+                {scale}×
+              </option>
+            ))}
           </select>
           {isVector && <small>Vector</small>}
-          {!isVector && maxRasterScale < 4 && <small>Maximum {maxRasterScale}× for this page size</small>}
+          {!isVector && maxRasterScale < 4 && (
+            <small>Maximum {maxRasterScale}× for this page size</small>
+          )}
         </div>
 
         {options.format === "jpeg" && (
@@ -124,24 +138,28 @@ export function ExportControls({
         )}
       </div>
 
-      <output className="export-summary" aria-live="polite">{outputSummary}</output>
+      <output className="export-summary" aria-live="polite">
+        {outputSummary}
+      </output>
 
-      {!contentSized && <div className="export-settings">
-        <label className="check export-fit">
-          <input
-            type="checkbox"
-            checked={options.fitContent}
-            onChange={(event) =>
-              setOptions({
-                ...options,
-                fitContent: event.target.checked,
-              })
-            }
-          />
+      {!contentSized && (
+        <div className="export-settings">
+          <label className="check export-fit">
+            <input
+              type="checkbox"
+              checked={options.fitContent}
+              onChange={(event) =>
+                setOptions({
+                  ...options,
+                  fitContent: event.target.checked,
+                })
+              }
+            />
 
-          <span>Expand page to fit all code</span>
-        </label>
-      </div>}
+            <span>Expand page to fit all code</span>
+          </label>
+        </div>
+      )}
 
       <div className="export-actions">
         <button className="primary" onClick={() => onExport(options)}>

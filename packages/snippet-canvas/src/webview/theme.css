@@ -10,10 +10,7 @@
     --vscode-descriptionForeground,
     rgba(255, 255, 255, 0.62)
   );
-  --sc-muted: var(
-    --vscode-disabledForeground,
-    rgba(255, 255, 255, 0.4)
-  );
+  --sc-muted: var(--vscode-disabledForeground, rgba(255, 255, 255, 0.4));
   --sc-focus: var(--vscode-focusBorder, #8b5cf6);
   --sc-input-background: var(--vscode-input-background, #27272a);
   --sc-input-foreground: var(--vscode-input-foreground, #f4f4f5);

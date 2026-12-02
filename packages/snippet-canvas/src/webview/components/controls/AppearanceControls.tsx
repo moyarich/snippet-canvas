@@ -4,7 +4,9 @@ import { CODING_FONTS, themePatch } from "../../utilities/stylePresets";
 import { Accordion } from "./Accordion";
 import { ColorPicker } from "./ColorPicker";
 
-type ResolvedColumnSettings = Required<Omit<ColumnSettings, "scaleFontOnResize">>;
+type ResolvedColumnSettings = Required<
+  Omit<ColumnSettings, "scaleFontOnResize">
+>;
 
 type ColumnAppearanceProps = {
   value: ResolvedColumnSettings;

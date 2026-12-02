@@ -1,5 +1,5 @@
 export const LayoutModes = { FIT: "fit", GRID: "grid", FLOW: "flow" } as const;
-export type LayoutMode = typeof LayoutModes[keyof typeof LayoutModes];
+export type LayoutMode = (typeof LayoutModes)[keyof typeof LayoutModes];
 export type ExportFormat = "png" | "jpeg" | "svg" | "pdf";
 export interface CodeSnippet {
   id: string;
@@ -16,12 +16,40 @@ export interface CodeSnippet {
   createdAt: number;
   emphasizedLines?: string;
 }
-export type SyntaxTheme = "midnight" | "github-dark" | "dracula" | "nord" | "one-dark" | "solarized-light";
-export interface ThemeDefinition { value: SyntaxTheme; label: string; palette: { columnBackground: string; foreground: string; accent: string } }
+export type SyntaxTheme =
+  | "midnight"
+  | "github-dark"
+  | "dracula"
+  | "nord"
+  | "one-dark"
+  | "solarized-light";
+export interface ThemeDefinition {
+  value: SyntaxTheme;
+  label: string;
+  palette: { columnBackground: string; foreground: string; accent: string };
+}
 export type WindowFrameStyle = "macos" | "minimal" | "terminal" | "none";
-export interface ShadowSettings { enabled: boolean; x: number; y: number; blur: number; spread: number; opacity: number; color: string; }
-export interface TitleSettings { fontSize: number; fontFamily: string; alignment: "left" | "center" | "right"; fontWeight: number; }
-export interface DecorationSettings { caption: string; watermark: string; icon: string; tilt: number; }
+export interface ShadowSettings {
+  enabled: boolean;
+  x: number;
+  y: number;
+  blur: number;
+  spread: number;
+  opacity: number;
+  color: string;
+}
+export interface TitleSettings {
+  fontSize: number;
+  fontFamily: string;
+  alignment: "left" | "center" | "right";
+  fontWeight: number;
+}
+export interface DecorationSettings {
+  caption: string;
+  watermark: string;
+  icon: string;
+  tilt: number;
+}
 export interface ComposerSettings {
   layout: LayoutMode;
   columns: number;
@@ -86,7 +114,14 @@ export type WebviewToHost =
   | { type: "removeSnippet"; payload: { id: string } }
   | { type: "reorderSnippets"; payload: { ids: string[] } }
   | { type: "exportPng"; payload: { dataUrl: string; suggestedName: string } }
-  | { type: "exportFiles"; payload: { dataUrls: string[]; suggestedName: string; format: ExportFormat } }
+  | {
+      type: "exportFiles";
+      payload: {
+        dataUrls: string[];
+        suggestedName: string;
+        format: ExportFormat;
+      };
+    }
   | { type: "copyImage"; payload: { dataUrl: string } }
   | {
       type: "showMessage";

@@ -98,12 +98,12 @@ media/snippetcanvas-demo.gif
 
 ### Recording options
 
-| Environment variable | Default | Purpose |
-|---|---:|---|
-| `SNIPPETCANVAS_SLOW_MO` | `250` | Delay in milliseconds after Playwright actions |
-| `SNIPPETCANVAS_GIF_FPS` | `12` | Output GIF frames per second |
-| `SNIPPETCANVAS_GIF_WIDTH` | `960` | Maximum GIF width while preserving aspect ratio |
-| `SNIPPETCANVAS_GIF_TRIM_START` | `1` | Seconds removed from the initial browser-loading frames |
+| Environment variable           | Default | Purpose                                                 |
+| ------------------------------ | ------: | ------------------------------------------------------- |
+| `SNIPPETCANVAS_SLOW_MO`        |   `250` | Delay in milliseconds after Playwright actions          |
+| `SNIPPETCANVAS_GIF_FPS`        |    `12` | Output GIF frames per second                            |
+| `SNIPPETCANVAS_GIF_WIDTH`      |   `960` | Maximum GIF width while preserving aspect ratio         |
+| `SNIPPETCANVAS_GIF_TRIM_START` |     `1` | Seconds removed from the initial browser-loading frames |
 
 Example:
 

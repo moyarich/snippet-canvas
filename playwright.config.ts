@@ -28,9 +28,11 @@ if (!Number.isInteger(port) || port < 1 || port > 65535) {
 process.env.PLAYWRIGHT_PORT = String(port);
 
 process.env.SNIPPETCANVAS_TEST_PORT = String(port);
-const { default: loadedConfig } = await import("./packages/snippet-canvas/demo/playwright.config");
+const { default: loadedConfig } =
+  await import("./packages/snippet-canvas/demo/playwright.config");
 
-const snippetCanvas = "default" in loadedConfig ? loadedConfig.default : loadedConfig;
+const snippetCanvas =
+  "default" in loadedConfig ? loadedConfig.default : loadedConfig;
 
 export default defineConfig({
   ...snippetCanvas,
