@@ -246,10 +246,12 @@ test("matches Fit page sliders to the exported page dimensions", async ({
   await page
     .getByRole("button", { name: "Reset all Fit page settings" })
     .click();
-  const dimensions = await page.locator(".page").evaluate((element) => ({
-    width: element.offsetWidth,
-    height: element.offsetHeight,
-  }));
+  const dimensions = await page
+    .locator(".page")
+    .evaluate((element) => ({
+      width: element.offsetWidth,
+      height: element.offsetHeight,
+    }));
   const width = page.getByRole("slider", { name: "Minimum page width (px)" });
   await expect(width).toHaveValue(String(dimensions.width));
   await expect(width).toHaveAttribute("step", "1");
@@ -936,10 +938,12 @@ test("downloads and copies exports in the standalone browser preview", async ({
   await page
     .getByRole("slider", { name: "Minimum page height (px)" })
     .fill("700");
-  const fitDimensions = await page.locator(".page").evaluate((element) => ({
-    width: element.offsetWidth,
-    height: element.offsetHeight,
-  }));
+  const fitDimensions = await page
+    .locator(".page")
+    .evaluate((element) => ({
+      width: element.offsetWidth,
+      height: element.offsetHeight,
+    }));
   expect(fitDimensions).toEqual({ width: 1000, height: 700 });
   await expect(page.locator(".export-summary")).toContainText(
     `${fitDimensions.width * 2} × ${fitDimensions.height * 2} px per page`,
