@@ -23,7 +23,10 @@ export function VSCodeProvider({ children }: { children: ReactNode }) {
     getVsCodeApi().postMessage({ type: "ready" });
     return () => window.removeEventListener("message", h);
   }, []);
-  const post = useCallback((m: ClientMessage) => getVsCodeApi().postMessage(m), []);
+  const post = useCallback(
+    (m: ClientMessage) => getVsCodeApi().postMessage(m),
+    [],
+  );
   const subscribe = useCallback((l: (m: HostMessage) => void) => {
     listeners.current.add(l);
     return () => {

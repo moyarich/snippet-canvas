@@ -7,7 +7,9 @@ export type SnippetColumn = CodeSnippet & {
   sourceStartLine: number;
 };
 
-export type ResolvedColumnSettings = Required<Omit<ColumnSettings, "scaleFontOnResize">>;
+export type ResolvedColumnSettings = Required<
+  Omit<ColumnSettings, "scaleFontOnResize">
+>;
 
 export type ColumnLayout = {
   column: SnippetColumn;

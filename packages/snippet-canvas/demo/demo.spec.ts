@@ -32,8 +32,13 @@ test("@demo tour the SnippetCanvas composer", async ({ page }) => {
   // Select a column and demonstrate its independent overrides.
   const column = page.locator("[data-column-id]").first();
   await column.click();
-  await expect(page.getByRole("tab", { name: "Selected" })).toHaveAttribute("aria-selected", "true");
-  await page.getByLabel("Title", { exact: true }).fill("Production-ready TypeScript");
+  await expect(page.getByRole("tab", { name: "Selected" })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+  await page
+    .getByLabel("Title", { exact: true })
+    .fill("Production-ready TypeScript");
   await page.getByLabel("Emphasize lines").fill("2, 4-6");
   await pause(1_100);
   await page.getByText("Decorations", { exact: true }).click();
@@ -43,7 +48,9 @@ test("@demo tour the SnippetCanvas composer", async ({ page }) => {
 
   // Surface column-specific commands without executing destructive actions.
   await column.click({ button: "right" });
-  await expect(page.getByRole("menuitem", { name: "Export this column as PNG" })).toBeVisible();
+  await expect(
+    page.getByRole("menuitem", { name: "Export this column as PNG" }),
+  ).toBeVisible();
   await pause(1_200);
   await page.keyboard.press("Escape");
 

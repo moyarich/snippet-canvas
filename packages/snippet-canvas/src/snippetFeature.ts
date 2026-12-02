@@ -189,7 +189,9 @@ export class SnippetFeature {
   private async move(snippet: CodeSnippet, direction: -1 | 1) {
     await this.store.update((document) => {
       const snippets = [...document.snippets];
-      const from = snippets.findIndex((candidate) => candidate.id === snippet.id);
+      const from = snippets.findIndex(
+        (candidate) => candidate.id === snippet.id,
+      );
       const to = from + direction;
       if (from < 0 || to < 0 || to >= snippets.length) return document;
       [snippets[from], snippets[to]] = [snippets[to], snippets[from]];
@@ -200,11 +202,13 @@ export class SnippetFeature {
 }
 
 function sameSourceRange(left: CodeSnippet, right: CodeSnippet) {
-  return left.sourceUri === right.sourceUri &&
+  return (
+    left.sourceUri === right.sourceUri &&
     left.startLine === right.startLine &&
     left.startCharacter === right.startCharacter &&
     left.endLine === right.endLine &&
-    left.endCharacter === right.endCharacter;
+    left.endCharacter === right.endCharacter
+  );
 }
 
 class SnippetTreeProvider implements vscode.TreeDataProvider<SnippetTreeItem> {

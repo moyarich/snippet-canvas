@@ -13,10 +13,17 @@ export function activate(context: vscode.ExtensionContext) {
   const composer = new ComposerPanel(context, store, new ImageExporter());
   const snippets = new SnippetFeature(store, composer);
 
-  const configurationChanges = vscode.workspace.onDidChangeConfiguration((event) => {
-    if (event.affectsConfiguration("snippetCanvas")) composer.sync();
-  });
-  context.subscriptions.push(store, composer, configurationChanges, ...snippets.register());
+  const configurationChanges = vscode.workspace.onDidChangeConfiguration(
+    (event) => {
+      if (event.affectsConfiguration("snippetCanvas")) composer.sync();
+    },
+  );
+  context.subscriptions.push(
+    store,
+    composer,
+    configurationChanges,
+    ...snippets.register(),
+  );
 }
 
 /** VS Code disposes every registered service through `context.subscriptions`. */

@@ -49,8 +49,8 @@ export function SelectedColumnControls(props: Props) {
       value.page.padding * 2,
   );
   const resolved = resolveColumnSettings(value, columnSettings);
-  const scaleFontOnResize = columnSettings?.scaleFontOnResize
-    ?? props.scaleFontOnResize;
+  const scaleFontOnResize =
+    columnSettings?.scaleFontOnResize ?? props.scaleFontOnResize;
   return (
     <section className="individual-options">
       <h3>Selected column</h3>

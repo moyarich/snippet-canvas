@@ -137,31 +137,28 @@ export function computeLayout(
     rowCount++;
   }
 
-  const pages = pageColumns.map(
-    (page, index): PageLayout => ({
-      index,
-      columns: page.map(({ column, rowIndex }) => {
-        const own = getSettings(column.id, column.sourceId);
-        const maxHeight = settings.layout === LayoutModes.FIT
-          ? fitMaxHeight
-          : innerHeight;
-        const height = Math.min(own.height, maxHeight);
-        const maxWidth =
-          settings.layout === LayoutModes.FIT ? fitMaxWidth : innerWidth;
-        const width = Math.min(own.width, maxWidth);
-        return {
-          column,
-          overrides: own,
-          width,
-          height,
-          maxWidth,
-          maxHeight,
-          fontSize: own.fontSize,
-          rowIndex,
-        };
-      }),
+  const pages = pageColumns.map((page, index): PageLayout => ({
+    index,
+    columns: page.map(({ column, rowIndex }) => {
+      const own = getSettings(column.id, column.sourceId);
+      const maxHeight =
+        settings.layout === LayoutModes.FIT ? fitMaxHeight : innerHeight;
+      const height = Math.min(own.height, maxHeight);
+      const maxWidth =
+        settings.layout === LayoutModes.FIT ? fitMaxWidth : innerWidth;
+      const width = Math.min(own.width, maxWidth);
+      return {
+        column,
+        overrides: own,
+        width,
+        height,
+        maxWidth,
+        maxHeight,
+        fontSize: own.fontSize,
+        rowIndex,
+      };
     }),
-  );
+  }));
 
   return { pages, innerWidth, innerHeight };
 }

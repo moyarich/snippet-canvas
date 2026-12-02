@@ -1,9 +1,5 @@
 import * as vscode from "vscode";
-import type {
-  HostToWebview,
-  MultiPageExport,
-  WebviewToHost,
-} from "./protocol";
+import type { HostToWebview, MultiPageExport, WebviewToHost } from "./protocol";
 import { DocumentStore, withoutSnippetSettings } from "./documentStore";
 import { ImageExporter } from "./imageExporter";
 
@@ -49,8 +45,8 @@ export class ComposerPanel implements vscode.Disposable {
       this.context.extensionUri,
     );
 
-    const messages = panel.webview.onDidReceiveMessage((message: ComposerMessage) =>
-      this.handleMessage(message),
+    const messages = panel.webview.onDidReceiveMessage(
+      (message: ComposerMessage) => this.handleMessage(message),
     );
     panel.onDidDispose(() => {
       messages.dispose();
@@ -61,7 +57,10 @@ export class ComposerPanel implements vscode.Disposable {
   /** Sends the latest complete document to an open composer. */
   sync() {
     this.post({ type: "hydrate", payload: this.store.read() });
-    this.post({ type: "configurationChanged", payload: this.store.configuration() });
+    this.post({
+      type: "configurationChanged",
+      payload: this.store.configuration(),
+    });
   }
 
   /** Posts a typed host message when the composer is available. */
@@ -121,7 +120,11 @@ export class ComposerPanel implements vscode.Disposable {
         );
         break;
       case "exportFiles":
-        await this.exporter.saveFiles(message.payload.dataUrls, message.payload.suggestedName, message.payload.format);
+        await this.exporter.saveFiles(
+          message.payload.dataUrls,
+          message.payload.suggestedName,
+          message.payload.format,
+        );
         break;
       case "exportPngPages":
         await this.exporter.savePages(
@@ -144,12 +147,8 @@ export class ComposerPanel implements vscode.Disposable {
 /** Builds the CSP-constrained HTML shell loaded by the Vite webview bundle. */
 function createWebviewHtml(webview: vscode.Webview, extensionUri: vscode.Uri) {
   const root = vscode.Uri.joinPath(extensionUri, "dist", "webview");
-  const script = webview.asWebviewUri(
-    vscode.Uri.joinPath(root, "webview.js"),
-  );
-  const style = webview.asWebviewUri(
-    vscode.Uri.joinPath(root, "webview.css"),
-  );
+  const script = webview.asWebviewUri(vscode.Uri.joinPath(root, "webview.js"));
+  const style = webview.asWebviewUri(vscode.Uri.joinPath(root, "webview.css"));
   const nonce = Math.random().toString(36).slice(2);
   return `<!doctype html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src ${webview.cspSource} data: https:; font-src ${webview.cspSource} https://fonts.gstatic.com data:; style-src ${webview.cspSource} https://fonts.googleapis.com 'unsafe-inline'; script-src 'nonce-${nonce}';"><link rel="stylesheet" href="${style}"></head><body><div id="root"></div><script nonce="${nonce}" src="${script}"></script></body></html>`;
 }

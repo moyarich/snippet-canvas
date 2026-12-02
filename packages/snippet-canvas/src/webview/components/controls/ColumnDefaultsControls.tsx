@@ -93,24 +93,37 @@ export function ColumnDefaultsControls({
           maxWidth={maxWidth}
           maxHeight={maxHeight}
           onChange={(column) => onChange({ column })}
-          onReset={(key) => onChange({ column: { [key]: defaults.column[key] } })}
+          onReset={(key) =>
+            onChange({ column: { [key]: defaults.column[key] } })
+          }
         />
         <label className="check">
           <input
             type="checkbox"
             checked={scaleFontOnResize}
-            onChange={(event) => onScaleFontOnResizeChange(event.target.checked)}
+            onChange={(event) =>
+              onScaleFontOnResizeChange(event.target.checked)
+            }
           />
           Scale font with column size
         </label>
-        <p className="field-help">When enabled, resizing a column also scales its code font proportionally.</p>
+        <p className="field-help">
+          When enabled, resizing a column also scales its code font
+          proportionally.
+        </p>
         <Slider
           label="Column gap"
           min={0}
           max={120}
           value={value.gap}
-          actionLabel={value.gap !== defaults.gap ? "Reset column gap" : undefined}
-          onAction={value.gap !== defaults.gap ? () => onChange({ gap: defaults.gap }) : undefined}
+          actionLabel={
+            value.gap !== defaults.gap ? "Reset column gap" : undefined
+          }
+          onAction={
+            value.gap !== defaults.gap
+              ? () => onChange({ gap: defaults.gap })
+              : undefined
+          }
           onChange={(gap) => onChange({ gap })}
         />
       </Accordion>

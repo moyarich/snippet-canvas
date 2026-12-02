@@ -4,14 +4,14 @@ Starter template for npm-workspaces projects modeled on recent `moyarich` reposi
 
 ## Structure
 
-| Path                 | Purpose                                                             |
-| -------------------- | ------------------------------------------------------------------- |
-| `packages/snippet-canvas/` | SnippetCanvas VS Code extension with a React webview |
-| `packages/example/`  | Buildable TypeScript library with Vitest tests                      |
-| `apps/playground/`   | Vite + React playground consuming example library                   |
-| `.github/workflows/` | CI, release, publishing, maintenance, and reusable workflow callers |
-| `eslint.config.mjs`  | Shared ESLint flat config and Prettier compatibility                |
-| `tsconfig.json`      | Shared TypeScript defaults                                          |
+| Path                       | Purpose                                                             |
+| -------------------------- | ------------------------------------------------------------------- |
+| `packages/snippet-canvas/` | SnippetCanvas VS Code extension with a React webview                |
+| `packages/example/`        | Buildable TypeScript library with Vitest tests                      |
+| `apps/playground/`         | Vite + React playground consuming example library                   |
+| `.github/workflows/`       | CI, release, publishing, maintenance, and reusable workflow callers |
+| `eslint.config.mjs`        | Shared ESLint flat config and Prettier compatibility                |
+| `tsconfig.json`            | Shared TypeScript defaults                                          |
 
 ## Getting started
 

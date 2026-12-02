@@ -3,10 +3,7 @@
   "compilerOptions": {
     "module": "ES2022",
     "target": "ES2022",
-    "lib": [
-      "ES2022",
-      "DOM"
-    ],
+    "lib": ["ES2022", "DOM"],
     "jsx": "react-jsx",
     "moduleResolution": "bundler",
     "noEmit": true,
@@ -17,10 +14,5 @@
     "src/webview/**/*.tsx",
     "src/webview/**/*.d.ts"
   ],
-  "exclude": [
-    "src/extension.ts",
-    "src/test/**",
-    "node_modules",
-    "dist"
-  ]
+  "exclude": ["src/extension.ts", "src/test/**", "node_modules", "dist"]
 }

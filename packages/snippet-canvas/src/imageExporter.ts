@@ -10,33 +10,63 @@ const decodeDataUrl = (dataUrl: string) => {
   if (comma < 0) throw new Error("Invalid export data URL.");
   const metadata = dataUrl.slice(0, comma);
   const data = dataUrl.slice(comma + 1);
-  return metadata.includes(";base64") ? Buffer.from(data, "base64") : Buffer.from(decodeURIComponent(data), "utf8");
+  return metadata.includes(";base64")
+    ? Buffer.from(data, "base64")
+    : Buffer.from(decodeURIComponent(data), "utf8");
 };
 
 /** Handles all extension-host PNG persistence and clipboard integration. */
 export class ImageExporter {
   /** Saves one file or a numbered multi-page set in the selected format. */
-  async saveFiles(dataUrls: string[], suggestedName: string, format: ExportFormat) {
-    const labels: Record<ExportFormat, string> = { png: "PNG Image", jpeg: "JPEG Image", svg: "SVG Image", pdf: "PDF Document" };
+  async saveFiles(
+    dataUrls: string[],
+    suggestedName: string,
+    format: ExportFormat,
+  ) {
+    const labels: Record<ExportFormat, string> = {
+      png: "PNG Image",
+      jpeg: "JPEG Image",
+      svg: "SVG Image",
+      pdf: "PDF Document",
+    };
     const extension = format === "jpeg" ? "jpg" : format;
     const stem = suggestedName.replace(/\.[^.]+$/i, "");
-    const targetName = dataUrls.length > 1 ? `${stem}-page-1.${extension}` : `${stem}.${extension}`;
+    const targetName =
+      dataUrls.length > 1
+        ? `${stem}-page-1.${extension}`
+        : `${stem}.${extension}`;
     const target = await vscode.window.showSaveDialog({
-      defaultUri: vscode.Uri.file(path.join(this.defaultDirectory(), targetName)),
+      defaultUri: vscode.Uri.file(
+        path.join(this.defaultDirectory(), targetName),
+      ),
       filters: { [labels[format]]: [extension] },
     });
     if (!target) return;
-    const chosenStem = target.fsPath.replace(new RegExp(`-page-1\\.${extension}$`, "i"), "").replace(new RegExp(`\\.${extension}$`, "i"), "");
-    await Promise.all(dataUrls.map((dataUrl, index) => vscode.workspace.fs.writeFile(
-      dataUrls.length > 1 ? vscode.Uri.file(`${chosenStem}-page-${index + 1}.${extension}`) : target,
-      decodeDataUrl(dataUrl),
-    )));
-    void vscode.window.showInformationMessage(dataUrls.length > 1 ? `${dataUrls.length} SnippetCanvas pages exported as ${format.toUpperCase()}.` : `SnippetCanvas ${format.toUpperCase()} exported.`);
+    const chosenStem = target.fsPath
+      .replace(new RegExp(`-page-1\\.${extension}$`, "i"), "")
+      .replace(new RegExp(`\\.${extension}$`, "i"), "");
+    await Promise.all(
+      dataUrls.map((dataUrl, index) =>
+        vscode.workspace.fs.writeFile(
+          dataUrls.length > 1
+            ? vscode.Uri.file(`${chosenStem}-page-${index + 1}.${extension}`)
+            : target,
+          decodeDataUrl(dataUrl),
+        ),
+      ),
+    );
+    void vscode.window.showInformationMessage(
+      dataUrls.length > 1
+        ? `${dataUrls.length} SnippetCanvas pages exported as ${format.toUpperCase()}.`
+        : `SnippetCanvas ${format.toUpperCase()} exported.`,
+    );
   }
   /** Prompts for a target and saves one PNG. */
   async save(dataUrl: string, suggestedName: string) {
     const target = await vscode.window.showSaveDialog({
-      defaultUri: vscode.Uri.file(path.join(this.defaultDirectory(), suggestedName)),
+      defaultUri: vscode.Uri.file(
+        path.join(this.defaultDirectory(), suggestedName),
+      ),
       filters: { "PNG Image": ["png"] },
     });
     if (!target) return;
